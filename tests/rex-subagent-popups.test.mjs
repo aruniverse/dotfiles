@@ -11,7 +11,7 @@ const source = stripTypeScriptTypes(
 ).replace(/^import .*;\n/gm, "").replace("export default function", "globalThis.install = function");
 
 function setup({ hasUI = true, inspectCode = 0, persisted = true,
-  env = { REX_SESSION: "session:test", REX_BLOCK: "block:parent" },
+  env = { REX_BLOCK: "block:parent" },
   runnerExists = true, windowId = "window:parent",
 } = {}) {
   const events = new EventEmitter();
@@ -68,12 +68,13 @@ test("opens a readonly floating inspector in the parent's tab without taking foc
   app.emit();
   await app.flush();
   assert.equal(app.calls.length, 2);
+  assert.deepEqual(Array.from(app.calls[0].args), ["--autostart=false", "block", "inspect", "-s", "block:parent", "block:parent", "--json"]);
   const call = app.calls[1];
   assert.equal(call.command, "rex");
   assert.equal(call.options.timeout, 5000);
-  assert.ok(call.args.includes("session.new_layer"));
+  assert.deepEqual(Array.from(call.args.slice(0, 6)), ["--autostart=false", "api", "call", "-s", "block:parent", "session.new_layer"]);
   const payload = JSON.parse(call.args.at(-1));
-  assert.equal(payload.session_id, "session:test");
+  assert.equal("session_id" in payload, false);
   assert.equal(payload.window_id, "window:parent");
   assert.equal(payload.focus, false);
   assert.equal(payload.layout.block.flavor, "com.superlogical.terminal.shell");
@@ -91,7 +92,7 @@ test("opens a readonly floating inspector in the parent's tab without taking foc
 
 test("loads the inspector from the active Pi profile's npm directory", async () => {
   const app = setup({ env: {
-    REX_SESSION: "session:test", REX_BLOCK: "block:parent", PI_CODING_AGENT_DIR: "~/.pi/personas/personal",
+    REX_BLOCK: "block:parent", PI_CODING_AGENT_DIR: "~/.pi/personas/personal",
   } });
   app.emit();
   await app.flush();
@@ -211,7 +212,7 @@ test("malformed start events do not launch anything", async () => {
 
 test("Rex server selection and paths with spaces stay literal arguments", async () => {
   const server = "unix:///tmp/Rex Server/server.sock";
-  const app = setup({ env: { REX_SESSION: "session:test", REX_BLOCK: "block:parent", REX_SERVER: server } });
+  const app = setup({ env: { REX_BLOCK: "block:parent", REX_SERVER: server } });
   const asyncDir = "/tmp/child runs; $(not-a-command)";
   app.emit({ ...app.event, asyncDir });
   await app.flush();

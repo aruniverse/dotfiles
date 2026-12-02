@@ -11,7 +11,7 @@ const source = stripTypeScriptTypes(
 const success = { code: 0, stdout: "", stderr: "", killed: false };
 const pane = { ...success, stdout: JSON.stringify({ block: { window_id: "window:own" } }) };
 
-function setup({ name = "Current task", env = { REX_SESSION: "session:own", REX_BLOCK: "block:own" }, exec } = {}) {
+function setup({ name = "Current task", env = { REX_BLOCK: "block:own" }, exec } = {}) {
   const handlers = {};
   const calls = [];
   const warnings = [];
@@ -31,8 +31,8 @@ function setup({ name = "Current task", env = { REX_SESSION: "session:own", REX_
   return { handlers, calls, warnings, ctx };
 }
 
-const inspectArgs = ["--autostart=false", "block", "inspect", "-s", "session:own", "block:own", "--json"];
-const renameArgs = (name) => ["--autostart=false", "window", "rename", "-s", "session:own", "--", "window:own", name];
+const inspectArgs = ["--autostart=false", "block", "inspect", "-s", "block:own", "block:own", "--json"];
+const renameArgs = (name) => ["--autostart=false", "window", "rename", "-s", "block:own", "--", "window:own", name];
 
 test("syncs the current name on startup, reload, resume, new, and fork", async () => {
   for (const reason of ["startup", "reload", "resume", "new", "fork"]) {
@@ -58,7 +58,7 @@ test("unnamed and cleared sessions reset the tab name to Pi", async () => {
 });
 
 test("does nothing outside Rex or in noninteractive Pi", async () => {
-  for (const env of [{}, { REX_SESSION: "session:own" }, { REX_BLOCK: "block:own" }]) {
+  for (const env of [{}, { REX_SESSION: "session:own" }]) {
     const app = setup({ env });
     await app.handlers.session_start({}, app.ctx);
     await app.handlers.session_info_changed({ name: "Ignore" }, app.ctx);

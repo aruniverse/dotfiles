@@ -26,7 +26,7 @@ function inspectorRunner(): string {
 }
 
 export default function (pi: ExtensionAPI) {
-  const { REX_SESSION: session, REX_BLOCK: block, REX_SERVER: server } = process.env;
+  const { REX_BLOCK: block, REX_SERVER: server } = process.env;
   const seen = new Set<string>();
   let enabled = true;
   let unsubscribe: (() => void) | undefined;
@@ -46,14 +46,14 @@ export default function (pi: ExtensionAPI) {
 
   async function open(event: Started, signal: AbortSignal, offset: number) {
     const runner = inspectorRunner();
-    const parent = await rex(["block", "inspect", "-s", session!, block!, "--json"], signal);
+    const parent = await rex(["block", "inspect", "-s", block!, block!, "--json"], signal);
     if (signal.aborted || !enabled) return;
     const window = parent.block?.window_id;
     if (typeof window !== "string" || !window.startsWith("window:")) throw new Error("Rex did not return this pane's tab ID.");
     const roots = typeof event.sessionRoot === "string" && isAbsolute(event.sessionRoot) ? [event.sessionRoot] : [];
     const label = `Subagent: ${typeof event.agent === "string" ? event.agent : "worker"} · ${event.id!.slice(-8)}`.replace(/\p{C}/gu, "").slice(0, 128);
-    await rex(["api", "call", "-s", session!, "session.new_layer", JSON.stringify({
-      session_id: session,
+    // Omit session_id so `rex api call -s <block>` resolves and injects the block's current session.
+    await rex(["api", "call", "-s", block!, "session.new_layer", JSON.stringify({
       window_id: window,
       bounds: [0.08 + offset, 0.10 + offset, 0.80, 0.72],
       focus: false,
@@ -72,7 +72,7 @@ export default function (pi: ExtensionAPI) {
 
   pi.on("session_start", (_event, ctx) => {
     detach();
-    if (!ctx.hasUI || !session || !block) return;
+    if (!ctx.hasUI || !block) return;
     controller = new AbortController();
     const signal = controller.signal;
     // pi-subagents identifies persisted parents by session-file path, not their UUID.
@@ -103,7 +103,7 @@ export default function (pi: ExtensionAPI) {
         ctx.ui.notify("Usage: /rex-subagents [on|off|status]", "warning");
         return;
       }
-      ctx.ui.notify(`Rex subagent popups: ${enabled ? "on" : "off"}${!session || !block ? " (requires a Rex terminal)" : ""}. Existing popups and child runs are unchanged.`, "info");
+      ctx.ui.notify(`Rex subagent popups: ${enabled ? "on" : "off"}${!block ? " (requires a Rex terminal)" : ""}. Existing popups and child runs are unchanged.`, "info");
     },
   });
 }

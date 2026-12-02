@@ -32,7 +32,7 @@ Run `/reload` in open Pi sessions after installation. The extension requires Pi 
 
 `extensions/rex-tab-name.ts` keeps the tab containing Pi named after the active Pi session. It syncs on startup, `/reload`, `/resume`, `/new`, `/name`, and automatic session naming. Unnamed sessions use `Pi`.
 
-The extension requires a Pi version with the `session_info_changed` event and the `rex` CLI on `PATH`. It only runs in interactive Pi sessions with both `REX_SESSION` and `REX_BLOCK` set. It does not rename the Rex workspace or change focus. Failures produce a warning without interrupting Pi.
+The extension requires a Pi version with the `session_info_changed` event and the `rex` CLI on `PATH`. It only runs in interactive Pi sessions with `REX_BLOCK` set. It does not rename the Rex workspace or change focus. Failures produce a warning without interrupting Pi.
 
 After installing, run `/reload`, then `/name My task` to check the tab name. If multiple Pi instances share a split tab, the last session to sync sets that tab's name.
 
@@ -44,7 +44,7 @@ The extension requires the `rex` CLI on `PATH`, Rex's `session.new_layer` API, a
 
 After installation, run `/reload`. Popups are enabled by default. Use `/rex-subagents off`, `/rex-subagents on`, or `/rex-subagents status` to control them until the next reload. These commands do not close existing popups or change child execution.
 
-Only Pi sessions with a UI and both `REX_SESSION` and `REX_BLOCK` set open popups. Synchronous children and separate workflow engines are unchanged. Workflow containers do not open an extra popup; their background children use the same start-event integration. Grouped background runs share an inspector.
+Only Pi sessions with a UI and `REX_BLOCK` set open popups. Synchronous children and separate workflow engines are unchanged. Workflow containers do not open an extra popup; their background children use the same start-event integration. Grouped background runs share an inspector.
 
 ## Restore Pi after a Rex restart
 
