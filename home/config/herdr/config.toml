@@ -1,0 +1,10 @@
+[ui]
+agent_panel_sort = "priority"
+
+show_agent_labels_on_pane_borders = true
+[ui.toast]
+delivery = "system"
+
+[theme]
+name = "gruvbox"
+auto_switch = false

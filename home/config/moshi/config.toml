@@ -1,0 +1,7 @@
+[gateway]
+always_on_discovery = true
+inline_visuals = true
+suppress_nested_agent_push = false
+suppress_push_while_unlocked = true
+suppress_push_without_mux = true
+usage_collection = true
