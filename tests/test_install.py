@@ -12,7 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class InstallTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(prefix="dotfiles-test-", dir=ROOT / ".git")
+        git_dir = ROOT / ".git"
+        tmp_dir = git_dir if git_dir.is_dir() else Path(
+            subprocess.check_output(["git", "rev-parse", "--git-dir"], cwd=ROOT, text=True).strip()
+        )
+        self.tmp = tempfile.TemporaryDirectory(prefix="dotfiles-test-", dir=tmp_dir)
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
         self.repo = self.base / "checkout with spaces"
@@ -47,8 +51,10 @@ class InstallTests(unittest.TestCase):
         self.assertNotIn("config/shell/rex-pi-restore.sh", before)
         self.assertIn("profile.sh", (self.home / ".zprofile").read_text())
         self.assertIn("env.sh", (self.home / ".zprofile").read_text())
-        for name in ("settings.json", "mcp.json", "extensions/auto-session-name.ts",
+        for name in ("settings.json", "mcp.json", "AGENTS.md", "extensions/auto-session-name.ts",
+                     "extensions/poll-guard.ts",
                      "extensions/rex-tab-name.ts", "extensions/rex-subagent-popups/index.ts",
+                     "extensions/saved-handoff/index.ts",
                      "extensions/rex-native-resume/index.ts", "extensions/rex-native-resume/program-resume.ts",
                      "extensions/rex-native-resume/program-resume-reporter.ts", "extensions/rex-native-resume/bootstrap.mjs",
                      "extensions/rex-native-resume/UPSTREAM-LICENSE"):
@@ -79,7 +85,8 @@ class InstallTests(unittest.TestCase):
     def test_existing_files_and_foreign_links_are_untouched(self):
         targets = [
             ".gitconfig", ".gitignore_global", ".vimrc", ".pi/agent/settings.json",
-            ".pi/agent/mcp.json", ".pi/agent/extensions/auto-session-name.ts",
+            ".pi/agent/mcp.json", ".pi/agent/AGENTS.md", ".pi/agent/extensions/auto-session-name.ts",
+            ".pi/agent/extensions/poll-guard.ts",
             ".pi/agent/extensions/rex-tab-name.ts",
             ".pi/agent/extensions/rex-subagent-popups/index.ts",
             ".pi/agent/extensions/rex-native-resume/index.ts", ".local/bin/pi-work",
@@ -278,6 +285,7 @@ class ConfigTests(unittest.TestCase):
 
         for p in (ROOT / "config").rglob("*.json"):
             check(json.loads(p.read_text()))
+        self.assertNotIn("/Users/", (ROOT / "config/pi/AGENTS.md").read_text())
         with (ROOT / "config/herdr/config.toml").open("rb") as stream:
             check(tomllib.load(stream))
 

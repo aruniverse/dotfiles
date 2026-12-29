@@ -23,8 +23,18 @@
   "extensions": ["-builtin:mcp"],
   "theme": "dark",
   "defaultProvider": "github-copilot",
-  "defaultModel": "gpt-6.2-sol",
+  "defaultModel": "gemini-4-neon",
   "defaultThinkingLevel": "high",
+  "subagents": {
+    "agentOverrides": {
+      "scout": {
+        "model": "github-copilot/gemini-4-hydrogen:medium"
+      },
+      "worker": {
+        "model": "github-copilot/gemini-4-neon:high"
+      }
+    }
+  },
   "markdown": {
     "mermaid": "final"
   },

@@ -20,6 +20,14 @@ Start Pi and use `/login` to authenticate. No credentials or enabled-model/accou
 
 `extensions/auto-session-name.ts` is the custom extension from this machine. It makes an additional request to the active model with up to 500 characters of the first user message to name an unnamed session. It uses Pi's runtime authentication; no keys are stored in the extension. Omit it if you do not want that request or cost.
 
+## Global instructions and guardrails
+
+`AGENTS.md` is a minimal portable template for `~/.pi/agent/AGENTS.md` covering only rules that are not mechanically enforced by extensions (deliverable scope, Aside vs. Playwright/CDP browser split + JPEG screenshot sizing, and `intercom` etiquette). Tool-managed sections (such as the Plannotator Inbox block) and employer-specific rules stay local outside Git.
+
+`extensions/poll-guard.ts` blocks a 3rd consecutive polling command (`sleep`, `tail -f/-n`, `pgrep`, `ps`) in `bash` or `ctx_execute`, enforcing synchronous waits mechanically rather than through `AGENTS.md` prose.
+
+See [2026 Harness Ablation](../../docs/harness-ablation-2026.md) for the empirical audit behind these cuts.
+
 ## Saved handoffs
 
 `extensions/saved-handoff/index.ts` saves one short handoff in the local Pi session when an interactive session reaches 150,000 context tokens. It uses one bounded summary request to the active model, which can incur a cost. The extension records the estimate with the handoff and does not retry automatically. Session files and generated handoffs stay outside Git.
@@ -73,4 +81,4 @@ Keep these outside Git:
 - Sessions, caches, generated runtime state, and Rex/Pi restore records or locks.
 - MCP auth headers, private endpoints, environment values, and provider overrides containing secrets.
 
-`mcp.json` includes the public Rex community endpoint and the public Playwright MCP package. Merge it manually when you already have an MCP configuration. Do not replace or export your live file wholesale.
+`mcp.json` includes portable entries for `aside`, `aside-memory`, `playwright`, and `chrome-devtools` (attached on `127.0.0.1:9222`). Machine-local Playwright profile/config flags (`--user-data-dir`, `--output-dir`, `--config`) and work-only MCP servers stay in your local `~/.pi/agent/mcp.json`. Merge manually when you already have an MCP configuration; do not replace or export your live file wholesale.

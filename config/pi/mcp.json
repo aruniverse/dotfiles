@@ -1,14 +1,41 @@
 {
   "mcpServers": {
-    "superlogical": {
-      "url": "https://www.superlogical.com/rex/community-mcp"
+    "aside": {
+      "command": "aside",
+      "args": [
+        "mcp"
+      ],
+      "description": "Aside browser automation (exec, repl, browser_profiles) driving logged-in Aside browser profiles."
+    },
+    "aside-memory": {
+      "command": "aside",
+      "args": [
+        "mcp",
+        "--memory"
+      ],
+      "description": "Read-only access to Aside Memory and Context Awareness history (memory_search, memory_read, history_search, history_read)."
     },
     "playwright": {
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp"
-      ]
+        "@playwright/mcp",
+        "--browser",
+        "chromium",
+        "--snapshot-mode",
+        "none"
+      ],
+      "lifecycle": "lazy-keep-alive",
+      "description": "Playwright browser automation for automated/headless tests and DevTools sessions."
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--browser-url=http://127.0.0.1:9222"
+      ],
+      "description": "Chrome DevTools MCP attached to Playwright's local Chrome instance (http://127.0.0.1:9222) for DevTools inspection, console, network, and performance traces."
     }
   }
 }
