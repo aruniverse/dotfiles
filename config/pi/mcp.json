@@ -19,7 +19,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp",
+        "@playwright/mcp@0.0.83",
         "--browser",
         "chromium",
         "--snapshot-mode",
@@ -32,7 +32,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "chrome-devtools-mcp@latest",
+        "chrome-devtools-mcp@1.17.0",
         "--browser-url=http://127.0.0.1:9222"
       ],
       "description": "Chrome DevTools MCP attached to Playwright's local Chrome instance (http://127.0.0.1:9222) for DevTools inspection, console, network, and performance traces."

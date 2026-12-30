@@ -51,7 +51,7 @@ class InstallTests(unittest.TestCase):
         self.assertNotIn("config/shell/rex-pi-restore.sh", before)
         self.assertIn("profile.sh", (self.home / ".zprofile").read_text())
         self.assertIn("env.sh", (self.home / ".zprofile").read_text())
-        for name in ("settings.json", "mcp.json", "AGENTS.md", "extensions/auto-session-name.ts",
+        for name in ("settings.json", "mcp.json", "playwright-config.json", "AGENTS.md", "extensions/auto-session-name.ts",
                      "extensions/poll-guard.ts",
                      "extensions/rex-tab-name.ts", "extensions/rex-subagent-popups/index.ts",
                      "extensions/saved-handoff/index.ts",
@@ -85,7 +85,7 @@ class InstallTests(unittest.TestCase):
     def test_existing_files_and_foreign_links_are_untouched(self):
         targets = [
             ".gitconfig", ".gitignore_global", ".vimrc", ".pi/agent/settings.json",
-            ".pi/agent/mcp.json", ".pi/agent/AGENTS.md", ".pi/agent/extensions/auto-session-name.ts",
+            ".pi/agent/mcp.json", ".pi/agent/playwright-config.json", ".pi/agent/AGENTS.md", ".pi/agent/extensions/auto-session-name.ts",
             ".pi/agent/extensions/poll-guard.ts",
             ".pi/agent/extensions/rex-tab-name.ts",
             ".pi/agent/extensions/rex-subagent-popups/index.ts",

@@ -1,8 +1,8 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const MAX_CONSECUTIVE_POLLS = 2;
-const POLL_RE = /\b(sleep\s+\d+|pgrep\b|tail\s+-[a-zA-Z]*[fn]|ps\s+(?:-[a-zA-Z]*p|aux))\b/;
-const WORK_RE = /\b(rushx|rush\s+build|vitest|mocha|tsc\b|git\s+(?:commit|add|push)|playwright)\b/;
+const POLL_RE = /\b(sleep\s+\d+|pgrep\b|tail\s+(?:-[a-zA-Z]*f|--follow)\b|ps\s+(?:-[a-zA-Z]*p|aux))\b/;
+const WORK_RE = /\b(rushx|rush\s+build|vitest|mocha|pytest|cargo\b|go\s+test|npm\b|pnpm\b|make\b|unittest|node\s+--test|tsc\b|git\s+(?:commit|add|push)|playwright)\b/;
 
 export function isPollingCommand(cmd: string): boolean {
 	const trimmed = cmd.trim();

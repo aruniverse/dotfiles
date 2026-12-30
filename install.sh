@@ -67,6 +67,7 @@ done
 
 copy_template "$DOTFILES_DIR/config/pi/settings.json" "$HOME/.pi/agent/settings.json"
 copy_template "$DOTFILES_DIR/config/pi/mcp.json" "$HOME/.pi/agent/mcp.json"
+copy_template "$DOTFILES_DIR/config/pi/playwright-config.json" "$HOME/.pi/agent/playwright-config.json"
 copy_template "$DOTFILES_DIR/config/pi/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 copy_template "$DOTFILES_DIR/config/pi/extensions/auto-session-name.ts" \
   "$HOME/.pi/agent/extensions/auto-session-name.ts"

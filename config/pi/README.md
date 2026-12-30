@@ -24,7 +24,7 @@ Start Pi and use `/login` to authenticate. No credentials or enabled-model/accou
 
 `AGENTS.md` is a minimal portable template for `~/.pi/agent/AGENTS.md` covering only rules that are not mechanically enforced by extensions (deliverable scope, Aside vs. Playwright/CDP browser split + JPEG screenshot sizing, and `intercom` etiquette). Tool-managed sections (such as the Plannotator Inbox block) and employer-specific rules stay local outside Git.
 
-`extensions/poll-guard.ts` blocks a 3rd consecutive polling command (`sleep`, `tail -f/-n`, `pgrep`, `ps`) in `bash` or `ctx_execute`, enforcing synchronous waits mechanically rather than through `AGENTS.md` prose.
+`extensions/poll-guard.ts` blocks a 3rd consecutive polling command (`sleep`, `tail -f/--follow`, `pgrep`, `ps`) in `bash` or `ctx_execute` while allowing bounded log reads (`tail -n`) and build/test commands, enforcing synchronous waits mechanically rather than through `AGENTS.md` prose.
 
 See [2026 Harness Ablation](../../docs/harness-ablation-2026.md) for the empirical audit behind these cuts.
 
@@ -81,4 +81,4 @@ Keep these outside Git:
 - Sessions, caches, generated runtime state, and Rex/Pi restore records or locks.
 - MCP auth headers, private endpoints, environment values, and provider overrides containing secrets.
 
-`mcp.json` includes portable entries for `aside`, `aside-memory`, `playwright`, and `chrome-devtools` (attached on `127.0.0.1:9222`). Machine-local Playwright profile/config flags (`--user-data-dir`, `--output-dir`, `--config`) and work-only MCP servers stay in your local `~/.pi/agent/mcp.json`. Merge manually when you already have an MCP configuration; do not replace or export your live file wholesale.
+`mcp.json` includes portable, version-pinned entries for `aside`, `aside-memory`, `playwright` (`@playwright/mcp@0.0.83`), and `chrome-devtools` (`chrome-devtools-mcp@1.17.0` attached on `127.0.0.1:9222`). To enable CDP attachment on port `9222` and 1x screenshots, `install.sh` also copies `config/pi/playwright-config.json` to `~/.pi/agent/playwright-config.json`; pass `--config <home>/.pi/agent/playwright-config.json` (plus any local `--user-data-dir`/`--output-dir` flags) in your local `~/.pi/agent/mcp.json`. Work-only MCP servers also stay local. Merge manually when you already have an MCP configuration; do not replace or export your live file wholesale.
